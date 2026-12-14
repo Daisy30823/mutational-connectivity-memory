@@ -28,9 +28,9 @@ Reference computations for the paper were tested with Python 3.12, NumPy 2.5, Sc
 | `code/core2.py` | Genotype encoding, joint-history Markov chain ($4^d$ states), Grassmann-Taksar-Heyman solver, limit-of-means and discounted payoffs, statewise Bellman policy iteration, mutation operators, log-sum-exp fixation probabilities. |
 | `code/run_census2.py` | Exhaustive equilibrium census ($s+p \le 4$, $s,p \le 3$) and single-channel $(0,4)$, $(4,0)$ scans (Fig. 2A-B, Table S2). |
 | `code/run_cert.py` | Exact `fractions.Fraction` equilibrium certificates for all 406 partner instances and costly thresholds $\kappa^*$ (Fig. 2C, Tables S3-S4). |
-| `code/run_u3v2.py` | Exact U3 analyses via tasks `coop`, `main`, `univ`, `fixed`, `neutral`, `flux`, `robust`, `discount`, `modeller` (Fig. 3, Fig. 4A/C, Figs. S1-S4, S6, S8, Tables S5-S7). |
+| `code/run_u3v2.py` | Exact U3 analyses via tasks `coop`, `main`, `univ`, `fixed`, `neutral`, `flux`, `robust`, `discount`, `modeller` (Fig. 3, Fig. 4A/C, Figs. S1-S4, S7, S8, Tables S5-S7). |
 | `code/run_kmc2.py`, `code/kmc2_configs.json` | Rejection-free KMC for caps $K = 3$ to $6$ across 268 chain configurations and stored random seeds (Fig. 4A-B/D, Fig. S5, Table S8). |
-| `code/run_ibs2.py` | Finite-mutation individual-based simulations across 96 runs (Fig. S7). |
+| `code/run_ibs2.py` | Finite-mutation individual-based simulations across 96 runs (Fig. S6). |
 | `code/make_numbers2.py` | Computes all manuscript summary numbers (`tables/numbers.json`, `tables/summary.txt`), numerical verification checks, and supplementary tables (`tables/TableS1_neutral.csv` to `TableS8_kmc.csv`, including Proposition 2 predictions in Table S1). |
 | `code/make_figs2.py` | Generates main figures (`Fig1` to `Fig4`) and supplementary figures (`FigS1` to `FigS8`) in PDF and 300-dpi PNG formats under `figs/`. |
 | `results/` | Precomputed outputs: `census/` (49 grid `.npz` files, `certificates.json`, `kappa_star.json`), `u3/` (exact U3 summaries, stationary distributions `phis_e*.npz`, and baseline cooperation matrix `C_e0.01_d1.0_i0.npy`), `kmc/` (268 chain JSONs), `ibs/` (96 run JSONs). |

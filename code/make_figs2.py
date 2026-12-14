@@ -500,29 +500,6 @@ def figS5():
 
 
 def figS6():
-    with open(os.path.join(RES, 'u3', 'robust.json'), encoding='utf8') as fh:
-        RB = pd.DataFrame(json.load(fh))
-    RB['lab'] = [v if v == 'base' else (f"N={p['N']}" if v == 'N' else (f"beta={p['beta']:g}" if v == 'beta' else
-                 (f"Moran w={p['w']:g}" if v == 'moran' else 'u=' + '/'.join(f'{x:g}' for x in p['u'])))) for v, p in zip(RB.variant, RB.params)]
-    settings = [(0.01, 5.0), (0.05, 3.0), (0.01, 3.0)]
-    fig, axs = plt.subplots(1, 3, figsize=(7.0, 3.4), sharey=True)
-    labs = list(dict.fromkeys(RB.lab))
-    for ax, (e, b) in zip(axs, settings):
-        q = RB[(RB.eps == e) & (RB.bc == b) & (RB.cost == 'bits') & (RB.kappa == 0)]
-        for k, mk in (('L', 'o'), ('LR', '^'), ('GL', 's'), ('U', 'D')):
-            qq = q[q.kernel == k].set_index('lab').reindex(labs)
-            ax.scatter(qq.coop, np.arange(len(labs)), s=12, marker=mk, color=KC[k], label=KN[k], lw=0)
-        ax.set_title(rf'$\varepsilon={e:g}$, $b/c={b:g}$', loc='left'); ax.set_xlim(0, 1); ax.set_xlabel(r'Cooperation ($\kappa=0$)')
-    axs[0].set_yticks(np.arange(len(labs))); axs[0].set_yticklabels(labs, fontsize=6); axs[0].invert_yaxis()
-    for ax in axs:
-        ax.set_xticks([0, 0.5, 1.0]); ax.set_xlim(-0.03, 1.03)
-    h, l = axs[0].get_legend_handles_labels()
-    fig.legend(h, l, loc='upper center', ncol=4, frameon=False, fontsize=6, bbox_to_anchor=(0.56, 1.0))
-    fig.subplots_adjust(left=0.13, right=0.99, bottom=0.14, top=0.85, wspace=0.12)
-    save(fig, 'FigS6')
-
-
-def figS7():
     ib_rows = []
     for fn in sorted(glob.glob(os.path.join(RES, 'ibs', '*.json'))):
         with open(fn, encoding='utf8') as fh:
@@ -551,10 +528,10 @@ def figS7():
     for a_, l in zip(axs, 'ABC'):
         panel_letter(a_, l, case='upper')
     fig.subplots_adjust(left=0.07, right=0.99, bottom=0.17, top=0.88)
-    save(fig, 'FigS7')
+    save(fig, 'FigS6')
 
 
-def figS8():
+def figS7():
     with open(os.path.join(RES, 'u3', 'discount.json'), encoding='utf8') as fh:
         DS = pd.DataFrame(json.load(fh))
     fig, axs = plt.subplots(2, 3, figsize=(7.0, 4.0), sharex=True, sharey=True, gridspec_kw=dict(wspace=0.08, hspace=0.25))
@@ -572,6 +549,29 @@ def figS8():
                 ax.set_ylabel(r'Cooperation ($\kappa=0$)')
     axs[0, 0].legend(frameon=False, fontsize=6, loc='upper left')
     fig.subplots_adjust(left=0.08, right=0.99, bottom=0.11, top=0.93)
+    save(fig, 'FigS7')
+
+
+def figS8():
+    with open(os.path.join(RES, 'u3', 'robust.json'), encoding='utf8') as fh:
+        RB = pd.DataFrame(json.load(fh))
+    RB['lab'] = [v if v == 'base' else (f"N={p['N']}" if v == 'N' else (f"beta={p['beta']:g}" if v == 'beta' else
+                 (f"Moran w={p['w']:g}" if v == 'moran' else 'u=' + '/'.join(f'{x:g}' for x in p['u'])))) for v, p in zip(RB.variant, RB.params)]
+    settings = [(0.01, 5.0), (0.05, 3.0), (0.01, 3.0)]
+    fig, axs = plt.subplots(1, 3, figsize=(7.0, 3.4), sharey=True)
+    labs = list(dict.fromkeys(RB.lab))
+    for ax, (e, b) in zip(axs, settings):
+        q = RB[(RB.eps == e) & (RB.bc == b) & (RB.cost == 'bits') & (RB.kappa == 0)]
+        for k, mk in (('L', 'o'), ('LR', '^'), ('GL', 's'), ('U', 'D')):
+            qq = q[q.kernel == k].set_index('lab').reindex(labs)
+            ax.scatter(qq.coop, np.arange(len(labs)), s=12, marker=mk, color=KC[k], label=KN[k], lw=0)
+        ax.set_title(rf'$\varepsilon={e:g}$, $b/c={b:g}$', loc='left'); ax.set_xlim(0, 1); ax.set_xlabel(r'Cooperation ($\kappa=0$)')
+    axs[0].set_yticks(np.arange(len(labs))); axs[0].set_yticklabels(labs, fontsize=6); axs[0].invert_yaxis()
+    for ax in axs:
+        ax.set_xticks([0, 0.5, 1.0]); ax.set_xlim(-0.03, 1.03)
+    h, l = axs[0].get_legend_handles_labels()
+    fig.legend(h, l, loc='upper center', ncol=4, frameon=False, fontsize=6, bbox_to_anchor=(0.56, 1.0))
+    fig.subplots_adjust(left=0.13, right=0.99, bottom=0.14, top=0.85, wspace=0.12)
     save(fig, 'FigS8')
 
 
